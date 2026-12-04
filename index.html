@@ -209,6 +209,14 @@ fbq('init','4655207581422713');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="ig.me/m/"]');if(a)fbq('track','Contact')},true);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cal');if(!a||!window.Calendly)return;e.preventDefault();fbq('trackCustom','BookCallClick');Calendly.initPopupWidget({url:a.href+'?hide_gdpr_banner=1'})},true);
 window.addEventListener('message',function(e){if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled')fbq('track','Schedule')});
+/* medição invisível: rolagem, tempo, seções vistas, vídeo com som */
+(function(){var sent={};function ev(n,p){if(sent[n])return;sent[n]=1;fbq('trackCustom',n,p||{})}
+window.addEventListener('scroll',function(){var h=document.documentElement,pc=(h.scrollTop+innerHeight)/h.scrollHeight*100;[25,50,75,100].forEach(function(v){if(pc>=v-2)ev('Rolou'+v)})},{passive:true});
+[15,30,60,120].forEach(function(t){setTimeout(function(){if(!document.hidden)ev('Tempo'+t+'s')},t*1000)});
+var secs=['work','sample','pricing','about'];function vis(){secs.forEach(function(i){var el=document.getElementById(i);if(!el)return;var r=el.getBoundingClientRect(),m=innerHeight/2;if(r.top<m&&r.bottom>m)ev('Viu_'+i)})}
+window.addEventListener('scroll',vis,{passive:true});
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#work .card');if(c)ev('LigouSomVideo')},true);
+})();
 }
 </script>
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
